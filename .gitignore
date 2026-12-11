@@ -1,0 +1,14 @@
+mobile/node_modules/
+mobile/.expo/
+mobile/.env
+mobile/.env*.local
+mobile/dist/
+mobile/android/
+mobile/ios/
+backend/vendor/
+backend/.env
+backend/storage/logs/*.log
+backend/bootstrap/cache/*.php
+*.apk
+*.aab
+*.ipa

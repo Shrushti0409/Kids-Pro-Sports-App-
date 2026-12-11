@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Kids Pro Sports Academy",
+    "slug": "kids-pro-sports-academy",
+    "scheme": "kidsprosports",
+    "description": "A cross-platform coaching and academy operations app.",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#101516",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.kidsprosports.academy",
+      "backgroundColor": "#101516"
+    },
+    "android": {
+      "package": "com.kidsprosports.academy",
+      "userInterfaceStyle": "automatic",
+      "backgroundColor": "#101516",
+      "adaptiveIcon": {
+        "backgroundColor": "#101516",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-system-ui",
+      "expo-font",
+      "expo-status-bar"
+    ]
+  }
+}
