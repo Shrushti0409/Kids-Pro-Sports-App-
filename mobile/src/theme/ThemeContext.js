@@ -1,20 +1,20 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import * as SecureStore from 'expo-secure-store';
 import { themes } from './themes';
+import { getStoredItem, setStoredItem } from '../utils/storage';
 
 const ThemeContext = createContext(null);
 const THEME_KEY = 'kpsa-theme-preference';
 
 export function ThemeProvider({ children }) {
-  const [mode, setMode] = useState('dark');
+  const [mode, setMode] = useState('light');
 
   useEffect(() => {
     let active = true;
-    SecureStore.getItemAsync(THEME_KEY)
+    getStoredItem(THEME_KEY)
       .then((savedMode) => {
         if (active && (savedMode === 'dark' || savedMode === 'light')) setMode(savedMode);
       })
-      .catch(() => {});
+      .catch((error) => console.error('Unable to load the saved theme preference.', error));
     return () => { active = false; };
   }, []);
 
@@ -25,12 +25,20 @@ export function ThemeProvider({ children }) {
     toggleMode: async () => {
       const nextMode = mode === 'dark' ? 'light' : 'dark';
       setMode(nextMode);
-      try { await SecureStore.setItemAsync(THEME_KEY, nextMode); } catch (_) {}
+      try {
+        await setStoredItem(THEME_KEY, nextMode);
+      } catch (error) {
+        console.error('Unable to save the selected theme preference.', error);
+      }
     },
     setMode: async (nextMode) => {
       if (nextMode !== 'dark' && nextMode !== 'light') return;
       setMode(nextMode);
-      try { await SecureStore.setItemAsync(THEME_KEY, nextMode); } catch (_) {}
+      try {
+        await setStoredItem(THEME_KEY, nextMode);
+      } catch (error) {
+        console.error('Unable to save the selected theme preference.', error);
+      }
     },
   }), [mode]);
 

@@ -8,18 +8,18 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#101516",
+    "backgroundColor": "#0C1B2E",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.kidsprosports.academy",
-      "backgroundColor": "#101516"
+      "backgroundColor": "#0C1B2E"
     },
     "android": {
       "package": "com.kidsprosports.academy",
       "userInterfaceStyle": "automatic",
-      "backgroundColor": "#101516",
+      "backgroundColor": "#0C1B2E",
       "adaptiveIcon": {
-        "backgroundColor": "#101516",
+        "backgroundColor": "#0C1B2E",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -33,7 +33,8 @@
       "expo-secure-store",
       "expo-system-ui",
       "expo-font",
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-notifications"
     ]
   }
 }

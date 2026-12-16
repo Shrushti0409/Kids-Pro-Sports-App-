@@ -1,14 +1,44 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Stack, router, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import * as Notifications from 'expo-notifications';
+import { Platform } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NotificationProvider } from '../components/NotificationProvider';
 import { ThemeProvider, useTheme } from '../theme/ThemeContext';
-import { apiConfig, clearSessionToken, fetchCurrentUser, getSessionToken } from '../services/api';
+import { getSessionToken } from '../services/api';
 
 function AppStack() {
   const { colors, isDark } = useTheme();
   const pathname = usePathname();
+  const handledNotification = useRef('');
+
+  useEffect(() => {
+    if (Platform.OS === 'web') return undefined;
+    Notifications.setNotificationHandler({
+      handleNotification: async () => ({
+        shouldShowBanner: true,
+        shouldShowList: true,
+        shouldPlaySound: true,
+        shouldSetBadge: false,
+      }),
+    });
+    const openNotification = (response) => {
+      const identifier = response.notification.request.identifier;
+      if (identifier && handledNotification.current === identifier) return;
+      handledNotification.current = identifier || '';
+      const context = response.notification.request.content.data?.context || {};
+      if (context.feedback_id) router.push({ pathname: '/module/[slug]', params: { slug: 'feedback', feedbackId: String(context.feedback_id) } });
+      else if (context.tournament_id) router.push({ pathname: '/module/[slug]', params: { slug: 'tournaments', tournamentId: String(context.tournament_id) } });
+      else router.push('/module/notifications');
+      Notifications.clearLastNotificationResponseAsync().catch((error) => console.error('Unable to clear the handled notification response.', error));
+    };
+    const subscription = Notifications.addNotificationResponseReceivedListener(openNotification);
+    Notifications.getLastNotificationResponseAsync().then((response) => {
+      if (response) openNotification(response);
+    }).catch((error) => console.error('Unable to open the notification destination.', error));
+    return () => subscription.remove();
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -22,30 +52,6 @@ function AppStack() {
     return () => { active = false; };
   }, [pathname]);
 
-  useEffect(() => {
-    let active = true;
-    const verifySavedSession = async () => {
-      const token = await getSessionToken();
-      if (!active || !token || !apiConfig.isConfigured || apiConfig.mode !== 'web') return;
-      try {
-        const user = await fetchCurrentUser();
-        if (active && !['coach', 'parent'].includes(user?.role)) {
-          await clearSessionToken();
-          router.replace('/login');
-        }
-      } catch (error) {
-        console.error('Unable to verify the saved academy session.', error);
-        if (active && error?.status === 401) {
-          router.replace('/login');
-        }
-      }
-    };
-    verifySavedSession().catch((error) => {
-      if (active) console.error('Unable to restore the saved academy profile.', error);
-    });
-    return () => { active = false; };
-  }, []);
-
   return (
     <>
       <StatusBar style={isDark ? 'light' : 'dark'} />
@@ -55,6 +61,7 @@ function AppStack() {
         <Stack.Screen name="enquiry" />
         <Stack.Screen name="login" />
         <Stack.Screen name="forgot-password" />
+        <Stack.Screen name="settings" />
         <Stack.Screen name="module/[slug]" />
         <Stack.Screen name="student/[id]" />
         <Stack.Screen name="coach/attendance" />

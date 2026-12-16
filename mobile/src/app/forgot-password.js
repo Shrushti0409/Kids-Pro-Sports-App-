@@ -36,9 +36,9 @@ export default function ForgotPasswordScreen() {
       <Text style={[styles.subtitle, { color: colors.textMuted }]}>Enter the email or mobile number associated with your academy account.</Text>
       <Card style={styles.form}>
         <Label>EMAIL OR MOBILE NUMBER</Label>
-        <TextInput value={identifier} onChangeText={setIdentifier} keyboardType="email-address" autoCapitalize="none" placeholder="name@academy.com" placeholderTextColor={colors.textMuted} style={[styles.input, { color: colors.text, backgroundColor: colors.input, borderColor: colors.border }]} />
-        {error ? <Text style={{ color: colors.danger, fontSize: 11 }}>{error}</Text> : null}
-        {message ? <Text style={{ color: colors.success, fontSize: 11, lineHeight: 16 }}>{message}</Text> : null}
+        <TextInput accessibilityLabel="Email or mobile number" value={identifier} onChangeText={setIdentifier} keyboardType="email-address" autoCapitalize="none" placeholder="name@academy.com" placeholderTextColor={colors.textMuted} style={[styles.input, { color: colors.text, backgroundColor: colors.input, borderColor: colors.border }]} />
+        {error ? <Text accessibilityRole="alert" style={{ color: colors.dangerText, fontSize: 11 }}>{error}</Text> : null}
+        {message ? <Text style={{ color: colors.successText, fontSize: 11, lineHeight: 16 }}>{message}</Text> : null}
         <ActionButton title="SEND RESET INSTRUCTIONS" onPress={submit} busy={busy} />
       </Card>
     </Page>
@@ -47,7 +47,7 @@ export default function ForgotPasswordScreen() {
 
 const styles = StyleSheet.create({
   page: { paddingTop: 10, gap: 15 },
-  back: { alignSelf: 'flex-start', paddingVertical: 4 },
+  back: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
   subtitle: { fontSize: 13, lineHeight: 19, marginTop: -8 },
   form: { gap: 10 },
   input: { minHeight: 48, borderWidth: 1, borderRadius: 13, paddingHorizontal: 13, fontSize: 13 },

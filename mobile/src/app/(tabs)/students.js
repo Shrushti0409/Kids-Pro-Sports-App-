@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { Card, Heading, Label, Page, Symbol } from '../../components/UI';
+import { Card, EmptyState, Label, Page, ScreenHeader, Symbol } from '../../components/UI';
 import { useTheme } from '../../theme/ThemeContext';
 import { apiConfig, fetchStudents, getSessionUser } from '../../services/api';
 
@@ -42,9 +42,11 @@ export default function StudentsScreen() {
 
   return (
     <Page>
-      <Label color={colors.accent}>{user?.role === 'coach' ? 'TEAM MANAGEMENT' : 'FAMILY PORTAL'}</Label>
-      <Heading>{user?.role === 'coach' ? 'Students' : 'Student profiles'}</Heading>
-      <Text style={[styles.subtitle, { color: colors.textMuted }]}>{user?.role === 'coach' ? 'Your assigned roster and player profiles.' : 'Profiles linked to your academy account.'}</Text>
+      <ScreenHeader
+        eyebrow={user?.role === 'coach' ? 'TEAM MANAGEMENT' : 'FAMILY PORTAL'}
+        title={user?.role === 'coach' ? 'Students' : 'Student profiles'}
+        subtitle={user?.role === 'coach' ? 'Your assigned roster and player profiles.' : 'Profiles linked to your academy account.'}
+      />
 
       <View style={[styles.searchWrap, { backgroundColor: colors.input, borderColor: colors.border }]}>
         <Symbol color={colors.textMuted}>⌕</Symbol>
@@ -65,23 +67,22 @@ export default function StudentsScreen() {
       </View>
 
       {!apiConfig.isConfigured ? (
-        <Card style={styles.emptyCard}>
-          <View style={[styles.emptyIcon, { backgroundColor: colors.surfaceRaised }]}><Text style={[styles.emptyGlyph, { color: colors.cyan }]}>◉</Text></View>
-          <Text style={[styles.emptyTitle, { color: colors.text }]}>Roster will appear here</Text>
-          <Text style={[styles.emptyCopy, { color: colors.textMuted }]}>The project has no academy backend connected yet. No student records are being stored in this preview.</Text>
-          <Text style={[styles.endpoint, { color: colors.cyan }]}>{user?.role === 'parent' ? 'GET /api/v1/portal/parent/dashboard' : 'GET /api/v1/portal/coach/dashboard'}</Text>
-        </Card>
+        <EmptyState
+          title="Roster will appear here"
+          description="Connect the academy API and sign in to load authorized student records."
+          action={<Text style={[styles.endpoint, { color: colors.cyan }]}>{user?.role === 'parent' ? 'GET /api/v1/portal/parent/dashboard' : 'GET /api/v1/portal/coach/dashboard'}</Text>}
+        />
       ) : error ? (
-        <Card style={styles.emptyCard}>
-          <Text style={[styles.emptyTitle, { color: colors.text }]}>Couldn’t load the roster</Text>
-          <Text style={[styles.emptyCopy, { color: colors.textMuted }]}>{error}</Text>
-          <Pressable onPress={() => setSearch((value) => `${value}`)}><Text style={[styles.endpoint, { color: colors.cyan }]}>Tap search to try again</Text></Pressable>
-        </Card>
+        <EmptyState
+          title="Couldn’t load the roster"
+          description={error}
+          action={<Pressable onPress={() => setSearch((value) => `${value}`)} style={styles.retryButton}><Text style={[styles.endpoint, { color: colors.cyan }]}>Tap search to try again</Text></Pressable>}
+        />
       ) : students.length === 0 && !loading ? (
-        <Card style={styles.emptyCard}>
-          <Text style={[styles.emptyTitle, { color: colors.text }]}>{search ? 'No matching students' : 'No students assigned'}</Text>
-          <Text style={[styles.emptyCopy, { color: colors.textMuted }]}>{search ? 'Try a different name or ID.' : 'Students assigned to your batches will show here.'}</Text>
-        </Card>
+        <EmptyState
+          title={search ? 'No matching students' : 'No students assigned'}
+          description={search ? 'Try a different name or ID.' : 'Students assigned to your batches will show here.'}
+        />
       ) : students.map((row) => {
         const student = row.student || row;
         const batch = student.batch || student.batches?.[0];
@@ -101,15 +102,10 @@ export default function StudentsScreen() {
 }
 
 const styles = StyleSheet.create({
-  subtitle: { fontSize: 13, marginTop: -10 },
   searchWrap: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, minHeight: 50, borderRadius: 14, borderWidth: 1 },
   input: { flex: 1, fontSize: 13, paddingVertical: 10 },
   listHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 3 },
-  emptyCard: { alignItems: 'center', paddingVertical: 25, gap: 9 },
-  emptyIcon: { width: 48, height: 48, borderRadius: 15, alignItems: 'center', justifyContent: 'center', marginBottom: 2 },
-  emptyGlyph: { fontSize: 24, fontWeight: '800' },
-  emptyTitle: { fontSize: 15, fontWeight: '800', textAlign: 'center' },
-  emptyCopy: { fontSize: 12, lineHeight: 18, textAlign: 'center', maxWidth: 270 },
+  retryButton: { minHeight: 44, justifyContent: 'center' },
   endpoint: { fontSize: 10, fontWeight: '800', marginTop: 5 },
   studentCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 13 },
   avatar: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },

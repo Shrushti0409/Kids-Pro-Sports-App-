@@ -4,7 +4,7 @@ The canonical website backend is `C:\Users\coose\Desktop\Kids Pro Sports\Sport_p
 
 ## Verified architecture and schema findings
 
-- Website `users` and roles are authoritative. The mobile app permits only coach and parent accounts, using existing website email/mobile-number credentials and a Sanctum bearer token. Tokens expire after 30 days and can be revoked on logout. Student accounts and other staff roles cannot sign in to the mobile app; website session login remains unchanged.
+- Website `users` and roles are authoritative. The mobile app permits coach and parent accounts plus active student accounts linked through `students.user_id`, using existing website email/mobile-number credentials and a Sanctum bearer token. Tokens expire after 30 days and can be revoked on logout. Unlinked student accounts and other staff roles cannot sign in to the mobile app; website session login remains unchanged.
 - Website `batches`, `students`, `batch_students`, `batch_coaches`, and `attendances` are used for roster and attendance. Website student IDs are primary keys; the website has no `students.student_id` business-code column, so the app displays the ID as the fallback identifier.
 - Website assessments use `student_assessments`; promotion history uses `promotion_requests`; training uses `training_schedules`; diet plans, parent feedback, tournaments, and notifications use the website's existing endpoints and tables.
 - Coach dashboard data is reused to derive assigned batches and a deduplicated student roster. A coach-scoped student profile and promotion-history endpoint were added because no equivalent coach routes existed.
@@ -17,7 +17,7 @@ The canonical website backend is `C:\Users\coose\Desktop\Kids Pro Sports\Sport_p
 
 | Mobile SQLite entity | Website source of truth | Compatibility notes |
 |---|---|---|
-| `users` / account sign-in | `users` | Mobile authenticates website `coach` and `parent` accounts by email or `mobile_number`. Parent accounts can view linked students; standalone student accounts and other roles cannot sign in to the app. |
+| `users` / account sign-in | `users` | Mobile authenticates website `coach`, `parent`, and linked `student` accounts by email or `mobile_number`. Parent accounts can view linked children; student accounts require the existing `students.user_id` relationship. Other roles remain website-only. |
 | `sports` | `sports` | The website's IDs and records are authoritative. |
 | `branches` / `branch_name` | `branches` and `branch_id` | Mobile stores branch names on local records; website records use foreign keys and branch authorization. |
 | `students` | `students` | Mobile has a unique `student_id`, `branch_name`, `course_name`, and `course_level`. Website uses numeric primary keys, `branch_id`, `sport_id`, parent/contact fields, and status; there is no business-code `student_id`. The app shows the website ID as its fallback. |
@@ -73,8 +73,8 @@ Authorization is enforced by Sanctum and the website's coach role/batch scoping.
 
 ## Expanded mobile panels
 
-- Coach and parent login use the existing website user accounts. The mobile login endpoint accepts only these roles; the client’s role-based navigation is not an authorization boundary.
-- The parent dashboard and linked-child views reuse `/portal/parent/dashboard` and `/portal/parent/children/{student}`. These existing APIs enforce linked parent-child access. A parent can select only their linked children; standalone student accounts cannot sign in to the mobile app.
+- Coach, parent, and linked-student login use existing website user accounts. The mobile login endpoint verifies the student profile relationship; the client’s role-based navigation is not an authorization boundary.
+- The parent dashboard and linked-child views reuse `/portal/parent/dashboard` and `/portal/parent/children/{student}`. Student access reuses `/portal/student/dashboard`; these existing APIs enforce linked parent-child and student-profile access.
 - Parent views display linked students' attendance, assessments, promotion history, training schedules, diet plans, fee summaries, and certificates. Parents can submit feedback; only a linked parent can make the parent-approval decision on a pending promotion.
 - Coaches can enter assessments and submit promotion review requests using existing endpoints. The server calculates the configured criteria and approval status; mobile does not auto-promote a student. Existing coach APIs are also used for diet guidance, text-only training content, tournament creation/participant assignment, feedback responses, and attendance.
 - No migration or live data write was run as part of this enhancement. The current website `students` schema does not contain all requested height/weight, dietary, sports-history, photo, emergency-contact, and document fields. The app does not collect unsupported fields into unstructured notes or create a parallel student record.

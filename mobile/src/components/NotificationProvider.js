@@ -60,5 +60,5 @@ const styles = StyleSheet.create({
   notice: { minHeight: 54, borderWidth: 1, borderRadius: 15, paddingVertical: 10, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 10, shadowColor: '#000000', shadowOpacity: 0.16, shadowRadius: 12, shadowOffset: { width: 0, height: 5 } },
   indicator: { width: 8, height: 8, borderRadius: 5 },
   message: { flex: 1, fontSize: 12, lineHeight: 17, fontWeight: '700' },
-  dismiss: { width: 28, height: 30, alignItems: 'center', justifyContent: 'center' },
+  dismiss: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });

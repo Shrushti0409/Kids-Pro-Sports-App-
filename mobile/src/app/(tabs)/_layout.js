@@ -40,6 +40,10 @@ export default function TabLayout() {
         try {
           const user = await getSessionUser();
           if (active) {
+            if (!['coach', 'parent'].includes(user?.role)) {
+              router.replace('/login');
+              return;
+            }
             setRole(user?.role || null);
             setAccountLoaded(true);
           }
@@ -69,28 +73,32 @@ export default function TabLayout() {
       backgroundColor={colors.tabBar}
       tintColor={colors.accent}
       iconColor={{ default: colors.textMuted, selected: colors.accent }}
-      labelStyle={{ fontSize: 9, fontWeight: '700' }}
+      labelStyle={{ fontSize: 10, fontWeight: '700' }}
       labelVisibilityMode="labeled"
     >
+      <NativeTabs.Trigger name="index" accessibilityLabel={role === 'coach' ? 'Coach dashboard' : 'Home dashboard'}>
+        <NativeTabs.Trigger.Label>{role === 'coach' ? 'Dashboard' : 'Home'}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} md="home" />
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="batches" hidden={role !== 'coach'} accessibilityLabel="Coach batches">
         <NativeTabs.Trigger.Label>Batches</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'rectangle.3.group', selected: 'rectangle.3.group.fill' }} md="view_module" />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="index" hidden={role === 'coach'} accessibilityLabel="Dashboard">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} md="home" />
+      <NativeTabs.Trigger name="progress" hidden={role !== 'parent'} accessibilityLabel="Parent progress">
+        <NativeTabs.Trigger.Label>Progress</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="chart.bar" md="monitoring" />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="students" hidden={role !== 'parent'} accessibilityLabel="Student profiles">
-        <NativeTabs.Trigger.Label>Profiles</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'person.2', selected: 'person.2.fill' }} md="groups" />
+      <NativeTabs.Trigger name="schedule" accessibilityLabel={role === 'coach' ? 'Coach calendar' : 'Training schedule'}>
+        <NativeTabs.Trigger.Label>{role === 'coach' ? 'Calendar' : 'Schedule'}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="calendar" md="calendar_month" />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="attendance" hidden={role !== 'parent'} accessibilityLabel="Attendance">
-        <NativeTabs.Trigger.Label>Attendance</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="checkmark.circle" md="event_available" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="more" hidden={role === 'coach'} accessibilityLabel="More modules">
+      <NativeTabs.Trigger name="more" accessibilityLabel="More modules">
         <NativeTabs.Trigger.Label>More</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="ellipsis" md="more_horiz" />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="profile" accessibilityLabel="Profile and settings">
+        <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: 'person.crop.circle', selected: 'person.crop.circle.fill' }} md="account_circle" />
       </NativeTabs.Trigger>
     </NativeTabs>
   );

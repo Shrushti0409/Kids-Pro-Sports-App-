@@ -78,7 +78,7 @@ export default function EnquiryScreen() {
 
   return (
     <Page>
-      <Pressable onPress={() => router.back()} accessibilityRole="button" style={styles.back}>
+      <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Back to academy" style={styles.back}>
         <Text style={{ color: colors.cyan, fontWeight: '800' }}>‹  BACK TO ACADEMY</Text>
       </Pressable>
       <Label color={colors.accent}>TAKE THE FIRST STEP</Label>
@@ -117,10 +117,10 @@ export default function EnquiryScreen() {
           </View>
         )}
 
-        {optionsError ? <Text style={[styles.message, { color: colors.warning }]}>{`Options could not be loaded: ${optionsError}`}</Text> : null}
+        {optionsError ? <Text style={[styles.message, { color: colors.warningText }]}>{`Options could not be loaded: ${optionsError}`}</Text> : null}
         <Label>ANYTHING ELSE WE SHOULD KNOW?</Label>
         <TextInput value={notes} onChangeText={setNotes} maxLength={5000} multiline textAlignVertical="top" placeholder="Share a question or preferred time to contact you" placeholderTextColor={colors.textMuted} style={[styles.notes, { color: colors.text, backgroundColor: colors.input, borderColor: colors.border }]} accessibilityLabel="Additional enquiry details" />
-        {error ? <Text accessibilityRole="alert" style={[styles.message, { color: colors.danger }]}>{error}</Text> : null}
+        {error ? <Text accessibilityRole="alert" style={[styles.message, { color: colors.dangerText }]}>{error}</Text> : null}
         <ActionButton title="SEND ENQUIRY" onPress={submit} busy={submitting} />
       </Card>
     </Page>
@@ -142,12 +142,12 @@ function Choice({ label, selected, onPress }) {
 }
 
 const styles = StyleSheet.create({
-  back: { alignSelf: 'flex-start', paddingVertical: 4 },
+  back: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
   description: { fontSize: 12, lineHeight: 19, marginTop: -8 },
   form: { gap: 9 },
   input: { minHeight: 46, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 12, marginBottom: 4 },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginBottom: 5 },
-  choice: { borderWidth: 1, borderRadius: 100, paddingHorizontal: 11, paddingVertical: 9 },
+  choice: { borderWidth: 1, borderRadius: 100, minHeight: 44, paddingHorizontal: 11, paddingVertical: 9, justifyContent: 'center' },
   notes: { minHeight: 96, borderWidth: 1, borderRadius: 12, padding: 12, fontSize: 12, marginBottom: 4 },
   message: { fontSize: 11, lineHeight: 16 },
 });

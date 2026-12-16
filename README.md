@@ -1,5 +1,7 @@
 # Kids Pro Sports Academy Mobile App
 
+> **Project reference:** See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the current consolidated architecture, roles, database, API, mobile/backend layout, run instructions, tested workflows, and remaining gaps. This is the recommended single file to share for project context.
+
 Cross-platform coach and parent app for Android and iOS. The interface is built with **JavaScript**, React Native, Expo, and Expo Router. Mobile business data is served by the existing **PHP 8.3+ / Laravel 13** website backend and its **MySQL** database. A separate SQLite-backed Laravel API remains in `backend/` but is not selected by the current mobile configuration.
 
 ## What is implemented

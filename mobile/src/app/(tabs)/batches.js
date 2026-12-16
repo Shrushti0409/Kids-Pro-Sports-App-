@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { Card, Heading, Label, Page } from '../../components/UI';
+import { Card, EmptyState, Label, Page, ScreenHeader, StatusPill } from '../../components/UI';
 import { fetchDashboard } from '../../services/api';
 import { useTheme } from '../../theme/ThemeContext';
 
@@ -41,16 +41,16 @@ export default function BatchesScreen() {
 
   return (
     <Page>
-      <View style={styles.headingRow}>
-        <View style={styles.headingCopy}>
-          <Label color={colors.accent}>COACH WORKSPACE</Label>
-          <Heading>Batches</Heading>
-          <Text style={[styles.subtitle, { color: colors.textMuted }]}>Your assigned teams, attendance and sessions.</Text>
-        </View>
-        <Pressable onPress={refresh} disabled={refreshing} accessibilityRole="button" accessibilityLabel="Refresh batches">
-          <Text style={[styles.refresh, { color: colors.cyan }]}>{refreshing ? 'LOADING…' : '↻ REFRESH'}</Text>
-        </Pressable>
-      </View>
+      <ScreenHeader
+        eyebrow="COACH WORKSPACE"
+        title="Batches"
+        subtitle="Your assigned teams, attendance and sessions."
+        action={(
+          <Pressable onPress={refresh} disabled={refreshing} accessibilityRole="button" accessibilityLabel="Refresh batches" style={styles.refreshButton}>
+            <Text style={[styles.refresh, { color: colors.cyan }]}>{refreshing ? 'LOADING…' : '↻ REFRESH'}</Text>
+          </Pressable>
+        )}
+      />
 
       {loading ? <ActivityIndicator color={colors.accent} style={styles.loader} /> : null}
       {error ? (
@@ -60,10 +60,7 @@ export default function BatchesScreen() {
         </Card>
       ) : null}
       {!loading && !error && !batches.length ? (
-        <Card style={styles.stateCard}>
-          <Text style={[styles.batchName, { color: colors.text }]}>No batches assigned</Text>
-          <Text style={[styles.body, { color: colors.textMuted }]}>Batches assigned to your coach account will appear here.</Text>
-        </Card>
+        <EmptyState title="No batches assigned" description="Batches assigned to your coach account will appear here." />
       ) : null}
 
       {batches.map((batch) => (
@@ -78,9 +75,10 @@ export default function BatchesScreen() {
             </View>
           </View>
           <View style={[styles.stats, { borderTopColor: colors.border }]}>
-            <Text style={[styles.statText, { color: colors.textMuted }]}>{batch.students_count ?? batch.students?.length ?? 0} students</Text>
-            <Text style={[styles.statText, { color: colors.textMuted }]}>{batch.attendances_count ?? 0} attendance records</Text>
+            <Text style={[styles.statText, { color: colors.textMuted }]}>{batch.students_count ?? batch.students?.length ?? '—'} students</Text>
+            <Text style={[styles.statText, { color: colors.textMuted }]}>{batch.attendances_count ?? '—'} attendance records</Text>
           </View>
+          <StatusPill label="Assigned batch" tone="cyan" />
           <View style={styles.actions}>
             <Pressable
               onPress={() => router.push({ pathname: '/coach/attendance', params: { batchId: String(batch.id) } })}
@@ -126,23 +124,21 @@ export default function BatchesScreen() {
 }
 
 const styles = StyleSheet.create({
-  headingRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 },
-  headingCopy: { flex: 1, gap: 7 },
-  subtitle: { fontSize: 12, lineHeight: 18 },
-  refresh: { fontSize: 9, fontWeight: '900', paddingBottom: 4 },
+  refreshButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  refresh: { fontSize: 9, fontWeight: '900' },
   loader: { paddingVertical: 24 },
   stateCard: { gap: 7, alignItems: 'flex-start' },
-  batchCard: { gap: 12 },
+  batchCard: { gap: 13, borderRadius: 18 },
   batchHeading: { flexDirection: 'row', alignItems: 'center', gap: 11 },
   batchIcon: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   batchCopy: { flex: 1, gap: 4 },
-  batchName: { fontSize: 15, fontWeight: '800' },
-  body: { fontSize: 11, lineHeight: 17 },
-  stats: { flexDirection: 'row', justifyContent: 'space-between', borderTopWidth: 1, paddingTop: 10, gap: 8 },
-  statText: { fontSize: 10, fontWeight: '700' },
-  actions: { flexDirection: 'row', gap: 7 },
-  actionButton: { flex: 1, minHeight: 40, borderRadius: 11, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 5 },
-  actionText: { fontSize: 8, fontWeight: '900', letterSpacing: 0.3 },
+  batchName: { fontSize: 16, fontWeight: '800' },
+  body: { fontSize: 12, lineHeight: 18 },
+  stats: { flexDirection: 'row', justifyContent: 'space-between', borderTopWidth: 1, paddingTop: 11, gap: 8 },
+  statText: { flex: 1, fontSize: 11, lineHeight: 16, fontWeight: '600' },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  actionButton: { flexGrow: 1, flexBasis: '30%', minHeight: 46, borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
+  actionText: { fontSize: 9, fontWeight: '800', letterSpacing: 0.2 },
   studentList: { gap: 8 },
   studentRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4 },
   studentName: { fontSize: 11, fontWeight: '700' },

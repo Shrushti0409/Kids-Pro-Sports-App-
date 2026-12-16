@@ -22,7 +22,7 @@ function ContentCard({ item }) {
       {uri && !imageFailed ? (
         <Image
           source={{ uri }}
-          style={styles.contentImage}
+          style={[styles.contentImage, { backgroundColor: colors.surfaceRaised }]}
           resizeMode="cover"
           onError={() => setImageFailed(true)}
           accessibilityLabel={item.title}
@@ -71,21 +71,21 @@ export default function LandingScreen() {
     <Page>
       <View style={styles.header}>
         <View style={styles.brand}>
-          <View style={[styles.brandMark, { backgroundColor: colors.accent }]}>
-            <Text style={[styles.brandLetters, { color: colors.accentText }]}>KP</Text>
+          <View style={[styles.brandMark, { backgroundColor: colors.highlight }]}>
+            <Text style={[styles.brandLetters, { color: colors.highlightText }]}>KP</Text>
           </View>
           <View>
             <Text style={[styles.brandName, { color: colors.text }]}>KIDS PRO</Text>
             <Text style={[styles.brandSubtitle, { color: colors.textMuted }]}>SPORTS ACADEMY</Text>
           </View>
         </View>
-        <Pressable onPress={() => router.push('/login')} accessibilityRole="button" style={[styles.loginButton, { borderColor: colors.border }]}>
+        <Pressable onPress={() => router.push('/login')} accessibilityRole="button" accessibilityLabel="Sign in to the academy app" style={[styles.loginButton, { borderColor: colors.border }]}>
           <Text style={[styles.loginText, { color: colors.text }]}>SIGN IN</Text>
         </Pressable>
       </View>
 
       <View style={[styles.hero, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-        <Label color={colors.accent}>PLAY WITH PURPOSE</Label>
+        <Label color={colors.cyan}>PLAY WITH PURPOSE</Label>
         <Heading style={styles.heroTitle}>Built to play.{'\n'}Trained to grow.</Heading>
         <Text style={[styles.body, { color: colors.textMuted }]}>
           Explore academy sports and locations, then talk with our team about the right program.
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   brandLetters: { fontSize: 14, fontWeight: '900' },
   brandName: { fontSize: 13, fontWeight: '900', letterSpacing: 1.1 },
   brandSubtitle: { fontSize: 8, fontWeight: '700', letterSpacing: 1, marginTop: 2 },
-  loginButton: { minHeight: 40, borderWidth: 1, borderRadius: 12, justifyContent: 'center', paddingHorizontal: 14 },
+  loginButton: { minHeight: 44, borderWidth: 1, borderRadius: 12, justifyContent: 'center', paddingHorizontal: 14 },
   loginText: { fontSize: 10, fontWeight: '900', letterSpacing: 0.5 },
   hero: { borderWidth: 1, borderRadius: 24, padding: 21, gap: 12 },
   heroTitle: { fontSize: 34, lineHeight: 40 },
@@ -189,16 +189,16 @@ const styles = StyleSheet.create({
   heroActions: { gap: 8, alignItems: 'flex-start', marginTop: 4 },
   primaryButton: { minHeight: 47, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 17 },
   primaryButtonText: { fontSize: 11, fontWeight: '900', letterSpacing: 0.4 },
-  secondaryButton: { minHeight: 38, justifyContent: 'center', paddingHorizontal: 3 },
+  secondaryButton: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 3 },
   secondaryButtonText: { fontSize: 12, fontWeight: '800' },
   loader: { paddingVertical: 22 },
   section: { gap: 10 },
   sectionTitle: { fontSize: 21 },
   sportList: { gap: 8, paddingVertical: 3 },
-  sportChip: { borderWidth: 1, borderRadius: 100, paddingHorizontal: 13, paddingVertical: 9 },
+  sportChip: { borderWidth: 1, borderRadius: 100, minHeight: 44, paddingHorizontal: 13, paddingVertical: 9, justifyContent: 'center' },
   sportName: { fontSize: 11, fontWeight: '800' },
   contentCard: { gap: 7 },
-  contentImage: { height: 170, width: '100%', borderRadius: 13, backgroundColor: '#D8E0D9' },
+  contentImage: { height: 170, width: '100%', borderRadius: 14 },
   contentTitle: { fontSize: 14, fontWeight: '800' },
   meta: { fontSize: 11, lineHeight: 16 },
   stateCard: { gap: 7 },

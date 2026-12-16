@@ -19,11 +19,11 @@ The app does not connect to MySQL, SQLite is not the production data source, and
 
 ## Existing authenticated functionality
 
-The mobile login flow supports existing **coach and parent** accounts. Login, logout, password recovery, `/api/v1/me`, dashboards, and role-scoped portal data use the canonical API. Existing API integrations include student/parent/coach data, attendance, assessments/performance, training, diet, tournaments, fees summaries, notifications, and public academy information. Individual screens/features still have product gaps; seeing a route or screen does not prove a complete end-to-end workflow.
+The mobile login flow supports existing **coach and parent** accounts and active **student** accounts linked through `students.user_id`. Student access uses the existing `/api/v1/portal/student/dashboard` endpoint and is refused when the account has no linked student profile. Login, logout, password recovery, `/api/v1/me`, dashboards, and role-scoped portal data use the canonical API. Existing API integrations include student/parent/coach data, attendance, assessments/performance, training, diet, tournaments, fees summaries, notifications, and public academy information. Individual screens/features still have product gaps; seeing a route or screen does not prove a complete end-to-end workflow.
 
 Current scope limitations:
 
-- Student and administrator roles do not have mobile login workflows; their website access remains unchanged.
+- Administrator and other management roles remain website-only. Student mobile login requires an active `student` account linked to the existing student profile; no separate athlete identity or table is created.
 - The mobile app does not implement a payment-writing flow. Coach fee totals are taken from the authorized coach dashboard summary; the admin-only global payments endpoint is not used by coaches.
 - Not every profile field is editable from mobile. The app preserves existing server authorization and does not invent API routes or payloads.
 - Real-account login, cross-platform writes, payment behavior, and live role checks have not been tested with production credentials or business records.
